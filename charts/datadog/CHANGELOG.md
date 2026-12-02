@@ -1,5 +1,9 @@
 # Datadog changelog
 
+## 3.281.0
+
+* Add `datadog.workloadIdentity` to authenticate the node Agent, Cluster Agent, and Cluster Checks Runners with a projected Kubernetes service account token (audience `datadog/<orgUUID>`) instead of an API key (Workload Identity Federation). When enabled, the chart does not create the API key Secret or set `DD_API_KEY`. Requires Agent and Cluster Agent 7.88.0+ and Linux nodes; not yet supported with the OTel collector or gateway.
+
 ## 3.280.0
 
 * Add `datadog.gpuMonitoring.vendor` (`nvidia` by default, or `amd`) to select the GPU vendor, as `features.gpu.vendor` does in the Datadog Operator. With `amd`, the Agent pods get no NVIDIA-only settings (`NVIDIA_VISIBLE_DEVICES`, `DD_ENABLE_NVML_DETECTION`, `CAP_MKNOD`, the NVIDIA device and driver library mounts), `datadog.gpuMonitoring.runtimeClassName: nvidia` is treated as no RuntimeClass, and on Agent 7.86.0+ the AMD GPU check is enabled (`DD_GPU_AMD_ENABLED`, `AMD_VISIBLE_DEVICES`). Unknown vendors fall back to `nvidia` with a warning; GKE Autopilot and GDC ignore `vendor`. No change on upgrade: `nvidia` is the default.
