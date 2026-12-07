@@ -1,5 +1,9 @@
 # Datadog changelog
 
+## 3.282.0
+
+* Leave the SBOM analyzers to the Agent by default: `datadog.sbom.host.analyzers` and `datadog.sbom.containerImage.analyzers` now default to `[]`, in place of `["os"]`, and the chart sets `DD_SBOM_HOST_ANALYZERS` and `DD_SBOM_CONTAINER_IMAGE_ANALYZERS` only from analyzers set in the values. Released Agents default to `["os"]`, so their scans stay the same, except where the analyzers come from `datadog.env`, `datadog.envDict`, `datadog.envFrom`, `agents.containers.agent.envFrom` or `agents.customAgentConfig`: the old default overrode those, and they now take effect. A release that sets either variable through `datadog.env`, `datadog.envDict`, `agents.containers.agent.env` or `agents.containers.agent.envDict` loses it on the first `helm upgrade` to this version: Helm 3 patches away every entry of a name the chart stops listing. The next `helm upgrade`, or this one with `--force`, restores it. To pin OS packages alone, set the analyzers to `["os"]`.
+
 ## 3.281.0
 
 * Add `datadog.gpuMonitoring.tracing.enabled` to inject the GPU tracer into pods labeled `admission.datadoghq.com/gpu.enabled: "true"` through the Cluster Agent admission controller (`DD_GPU_TRACING_ENABLED`, requires Cluster Agent 7.85.0+ and `datadog.gpuMonitoring.enabled`). `datadog.gpuMonitoring.tracing.ddTraceVersions` selects the injected tracer versions (`DD_GPU_TRACING_TRACER_VERSIONS`).
